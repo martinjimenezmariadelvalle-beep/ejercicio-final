@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<nav th:fragment="paginacion(pagina, url, tematicaId, tipoFiltro)" th:if="${pagina.totalPages > 0}" aria-label="Paginacion"
+     th:with="tid=${tematicaId != null && tematicaId > 0 ? tematicaId : null},
+              tip=${tipoFiltro != null && !tipoFiltro.isEmpty() ? tipoFiltro : null}">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${pagina.first ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${url}(page=0, size=${pagina.size}, tematicaId=${tid}, tipo=${tip})}">⏮</a>
+        </li>
+        <li class="page-item" th:classappend="${!pagina.hasPrevious() ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${url}(page=${pagina.number - 1}, size=${pagina.size}, tematicaId=${tid}, tipo=${tip})}">◀</a>
+        </li>
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, pagina.totalPages - 1)}"
+            th:classappend="${i == pagina.number ? 'active' : ''}">
+            <a class="page-link" th:href="@{${url}(page=${i}, size=${pagina.size}, tematicaId=${tid}, tipo=${tip})}" th:text="${i + 1}">1</a>
+        </li>
+        <li class="page-item" th:classappend="${!pagina.hasNext() ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${url}(page=${pagina.number + 1}, size=${pagina.size}, tematicaId=${tid}, tipo=${tip})}">▶</a>
+        </li>
+        <li class="page-item" th:classappend="${pagina.last ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${url}(page=${pagina.totalPages - 1}, size=${pagina.size}, tematicaId=${tid}, tipo=${tip})}">⏭</a>
+        </li>
+    </ul>
+    <p class="text-center" style="color: var(--text-muted-gaming);">
+        📄 Página <span th:text="${pagina.number + 1}">1</span> de <span th:text="${pagina.totalPages}">1</span>
+        (<span th:text="${pagina.totalElements}">0</span> registros)
+    </p>
+</nav>
+</body>
+</html>

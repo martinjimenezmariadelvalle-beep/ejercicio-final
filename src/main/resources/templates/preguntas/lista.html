@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='preguntas'" th:lang="es">
+<head th:replace="~{fragments/layout :: head('Preguntas')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>❓ Preguntas</h1>
+            <a class="btn btn-success" th:href="@{/preguntas/nuevo}">+ Nueva Pregunta</a>
+        </div>
+
+        <form method="get" th:action="@{/preguntas}" class="card p-3 mb-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label for="tematicaId" class="form-label">Temática</label>
+                    <select id="tematicaId" name="tematicaId" class="form-select">
+                        <option value="">Todas</option>
+                        <option th:each="t : ${tematicas}" th:value="${t.id}"
+                                th:text="${t.nombre}"
+                                th:selected="${tematicaId != null && tematicaId == t.id}"></option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="tipo" class="form-label">Tipo</label>
+                    <select id="tipo" name="tipo" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="VF" th:selected="${tipoFiltro == 'VF'}">Verdadero / Falso</option>
+                        <option value="SU" th:selected="${tipoFiltro == 'SU'}">Selección Única</option>
+                        <option value="SM" th:selected="${tipoFiltro == 'SM'}">Selección Múltiple</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">🔍 Filtrar</button>
+                    <a class="btn btn-secondary" th:href="@{/preguntas}">✕ Limpiar</a>
+                </div>
+            </div>
+        </form>
+
+        <div th:if="${pagina.totalElements == 0}" class="alert alert-info">
+            📭 No hay preguntas registradas.
+        </div>
+
+        <table th:unless="${pagina.totalElements == 0}" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Enunciado</th>
+                    <th>Tipo</th>
+                    <th>Temática</th>
+                    <th>📅 Fecha</th>
+                    <th>⚡ Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="pregunta : ${pagina.content}">
+                    <td th:text="${pregunta.id}">1</td>
+                    <td th:text="${pregunta.enunciado}">Enunciado</td>
+                    <td>
+                        <span class="badge bg-info" th:text="${pregunta.tipoDescripcion}">Tipo</span>
+                    </td>
+                    <td th:text="${pregunta.tematica.nombre}">Temática</td>
+                    <td th:text="${pregunta.fechaCreacionFormateada}">01/01/2026</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning"
+                           th:href="@{/preguntas/editar/{id}(id=${pregunta.id})}">
+                           ✏ Editar
+                        </a>
+
+                        <a class="btn btn-sm btn-danger"
+                           th:href="@{/preguntas/eliminar/{id}(id=${pregunta.id})}"
+                           onclick="return confirm('¿Eliminar esta pregunta?')">
+                           🗑 Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:replace="~{fragments/paginacion :: paginacion(
+            pagina=${pagina},
+            url=@{/preguntas},
+            tematicaId=${tematicaId},
+            tipoFiltro=${tipoFiltro}
+        )}"></div>
+
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Resultados')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="quiz-card text-center">
+                    <div class="result-icono" th:classappend="${porcentaje >= 50} ? 'result-exito' : 'result-intento'">
+                        <span th:text="${porcentaje >= 50} ? '🏆' : '💪'" style="font-size:4rem;"></span>
+                    </div>
+                    <h2 class="fw-bold mb-3">¡Quiz Completado!</h2>
+                    <div class="display-3 fw-bold quiz-puntaje mb-2">
+                        <span th:text="${puntaje}">0</span>
+                        <span class="text-muted">/</span>
+                        <span class="text-muted" th:text="${total}">10</span>
+                    </div>
+                    <p class="lead mb-4" th:text="${porcentaje >= 50} ? '¡Buen trabajo!' : '¡Sigue intentándolo!'"></p>
+                    <div class="mb-4">
+                        <span th:each="i : ${#numbers.sequence(1, total)}" class="fs-3"
+                              th:classappend="${i <= puntaje} ? '' : 'text-secondary'"
+                              th:text="${i <= puntaje} ? '⭐' : '☆'"></span>
+                    </div>
+                    <a th:href="@{/quiz/inicio}" class="btn btn-lg btn-quiz">🔄 Volver a jugar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    <link th:href="@{/css/quiz.css}" rel="stylesheet">
+</body>
+</html>

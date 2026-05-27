@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='preguntas'">
+
+<head th:replace="~{fragments/layout :: head('Preguntas')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<div class="container">
+
+    <h1 th:if="${pregunta.id == null}" class="mb-3">❓ Nueva Pregunta</h1>
+    <h1 th:unless="${pregunta.id == null}" class="mb-3">✏ Editar Pregunta</h1>
+
+    <form th:action="@{/preguntas/guardar}"
+          th:object="${pregunta}"
+          method="post"
+          class="card p-4">
+
+        <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+            <p class="mb-0">⚠ Corrija los errores antes de guardar.</p>
+        </div>
+
+        <div class="mb-3"
+             th:classappend="${#fields.hasErrors('enunciado') ? 'has-error' : ''}">
+
+            <label class="form-label">Enunciado</label>
+
+            <textarea th:field="*{enunciado}"
+                      class="form-control"
+                      rows="3"
+                      th:classappend="${#fields.hasErrors('enunciado') ? 'is-invalid' : ''}">
+            </textarea>
+
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('enunciado')}"
+                 th:errors="*{enunciado}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo de pregunta</label>
+
+            <select name="tipo"
+                    id="tipoSelect"
+                    class="form-select"
+                    th:disabled="${pregunta.id != null}"
+                    onchange="mostrarCamposTipo()">
+
+                <option value="VF" th:selected="${pregunta.tipo == 'VF'}">Verdadero / Falso</option>
+                <option value="SU" th:selected="${pregunta.tipo == 'SU'}">Selección Única</option>
+                <option value="SM" th:selected="${pregunta.tipo == 'SM'}">Selección Múltiple</option>
+
+            </select>
+
+            <div class="form-text" th:if="${pregunta.id != null}">
+                El tipo no se puede modificar al editar.
+            </div>
+        </div>
+
+        <div class="mb-3"
+             th:classappend="${#fields.hasErrors('tematica') ? 'has-error' : ''}">
+
+            <label class="form-label">Temática</label>
+
+            <select id="tematicaId"
+                    name="tematicaId"
+                    class="form-select"
+                    th:classappend="${#fields.hasErrors('tematica') ? 'is-invalid' : ''}">
+
+                <option value="">Seleccione una temática</option>
+
+                <option th:each="t : ${tematicas}"
+                        th:value="${t.id}"
+                        th:text="${t.nombre}"
+                        th:selected="${pregunta.tematica != null && pregunta.tematica.id == t.id}">
+                </option>
+
+            </select>
+        </div>
+
+        <div id="camposVF" class="mb-3">
+
+            <label class="form-label">Respuesta correcta</label>
+
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="radio"
+                       name="verdaderoCorrecto"
+                       value="true">
+                <label class="form-check-label">Verdadero</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="radio"
+                       name="verdaderoCorrecto"
+                       value="false">
+                <label class="form-check-label">Falso</label>
+            </div>
+        </div>
+
+        <div id="camposSU" class="mb-3" style="display:none">
+
+            <label class="form-label">Opciones (|)</label>
+
+            <input type="text"
+                   name="opciones"
+                   class="form-control"
+                   placeholder="Ej: Rojo|Verde|Azul">
+
+            <label class="form-label mt-2">Opción correcta</label>
+
+            <input type="text"
+                   name="opcionCorrecta"
+                   class="form-control">
+        </div>
+
+        <div id="camposSM" class="mb-3" style="display:none">
+
+            <label class="form-label">Opciones (|)</label>
+
+            <input type="text"
+                   name="opciones"
+                   class="form-control">
+
+            <label class="form-label mt-2">Opciones correctas (|)</label>
+
+            <input type="text"
+                   name="opcionesCorrectas"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3"
+             th:classappend="${#fields.hasErrors('respuesta') ? 'has-error' : ''}">
+
+            <label class="form-label">Explicación</label>
+
+            <textarea th:field="*{respuesta}"
+                      class="form-control"
+                      rows="3">
+            </textarea>
+
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('respuesta')}"
+                 th:errors="*{respuesta}">
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">💾 Guardar</button>
+            <a class="btn btn-secondary" th:href="@{/preguntas}">← Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+    function mostrarCamposTipo() {
+        var tipo = document.getElementById('tipoSelect').value;
+
+        document.getElementById('camposVF').style.display = tipo === 'VF' ? 'block' : 'none';
+        document.getElementById('camposSU').style.display = tipo === 'SU' ? 'block' : 'none';
+        document.getElementById('camposSM').style.display = tipo === 'SM' ? 'block' : 'none';
+    }
+
+    window.onload = function () {
+        mostrarCamposTipo();
+    };
+</script>
+
+</body>
+</html>

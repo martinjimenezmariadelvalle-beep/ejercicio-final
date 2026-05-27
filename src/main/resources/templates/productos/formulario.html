@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='productos'" th:lang="es">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <h1 th:if="${producto.id == null}" class="mb-3">📦 Nuevo Producto</h1>
+        <h1 th:unless="${producto.id == null}" class="mb-3">✏ Editar Producto</h1>
+
+        <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" class="card p-4">
+            <div th:if="${#fields.hasErrors()}" class="alert alert-danger">
+                <p class="mb-0">⚠ Corrija los errores antes de guardar.</p>
+            </div>
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3" th:classappend="${#fields.hasErrors('nombre') ? 'has-error' : ''}">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                       th:classappend="${#fields.hasErrors('nombre') ? 'is-invalid' : ''}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+            </div>
+            <div class="mb-3" th:classappend="${#fields.hasErrors('descripcion') ? 'has-error' : ''}">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea id="descripcion" th:field="*{descripcion}" class="form-control" rows="3"
+                          th:classappend="${#fields.hasErrors('descripcion') ? 'is-invalid' : ''}"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+            </div>
+            <div class="mb-3" th:classappend="${#fields.hasErrors('precio') ? 'has-error' : ''}">
+                <label for="precio" class="form-label">💎 Precio</label>
+                <input type="number" id="precio" th:field="*{precio}" class="form-control" step="0.01"
+                       th:classappend="${#fields.hasErrors('precio') ? 'is-invalid' : ''}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">💾 Guardar</button>
+                <a class="btn btn-secondary" th:href="@{/productos}">← Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

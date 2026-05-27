@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='productos'" th:lang="es">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>📦 Productos</h1>
+            <a class="btn btn-success" th:href="@{/productos/nuevo}">+ Nuevo Producto</a>
+        </div>
+
+        <div th:if="${pagina.totalElements == 0}" class="alert alert-info">
+            📭 No hay productos registrados.
+        </div>
+
+        <table th:unless="${pagina.totalElements == 0}" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>💎 Precio</th>
+                    <th>⚡ Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="producto : ${pagina.content}">
+                    <td th:text="${producto.id}">1</td>
+                    <td th:text="${producto.nombre}">Nombre</td>
+                    <td th:text="${producto.descripcion}">Descripción</td>
+                    <td th:text="${#numbers.formatDecimal(producto.precio, 1, 2)}">0.00</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" th:href="@{/productos/editar/{id}(id=${producto.id})}">✏ Editar</a>
+                        <a class="btn btn-sm btn-danger" th:href="@{/productos/eliminar/{id}(id=${producto.id})}"
+                           onclick="return confirm('¿Eliminar este producto?')">🗑 Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:replace="~{fragments/paginacion :: paginacion(${pagina}, '/productos', null, null)}"></div>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

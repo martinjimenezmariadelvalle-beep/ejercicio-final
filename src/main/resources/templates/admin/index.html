@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:with="currentPage='admin'" lang="es">
+<head th:replace="~{fragments/layout :: head('Administración')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <h1 class="mb-4">⚙ Panel de Administración</h1>
+
+        <div class="alert alert-info">
+            👋 Bienvenido, <strong sec:authentication="name">admin</strong>.
+            Rol: <span class="badge bg-danger" sec:authentication="principal.authorities">ADMIN</span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center glow-animation">
+                    <div class="card-body">
+                        <h5 class="card-title">👥 Usuarios</h5>
+                        <p class="card-text">Gestionar usuarios del sistema</p>
+                        <a class="btn btn-primary" th:href="@{/admin/usuarios}">▶ Ver usuarios</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">📦 Productos</h5>
+                        <p class="card-text">Gestionar productos</p>
+                        <a class="btn btn-primary" th:href="@{/productos}">▶ Ver productos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">❓ Preguntas</h5>
+                        <p class="card-text">Gestionar preguntas</p>
+                        <a class="btn btn-primary" th:href="@{/preguntas}">▶ Ver preguntas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">⚡ Opciones de administrador</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li sec:authorize="hasRole('ADMIN')">🛡 Tienes acceso de administrador.</li>
+                    <li>🔧 Puedes gestionar usuarios, productos y preguntas.</li>
+                    <li>🌐 La API REST está disponible en <code>/api/preguntas</code> (requiere token JWT).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

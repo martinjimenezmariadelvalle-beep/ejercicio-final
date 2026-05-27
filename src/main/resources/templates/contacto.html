@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='contacto'" th:lang="es">
+<head th:replace="~{fragments/layout :: head('Contacto')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <h1>📬 Contacto</h1>
+        <p class="lead">Página de contacto de la aplicación.</p>
+        <div class="card">
+            <div class="card-body">
+                <p style="color: #ffffff !important;"><strong>📧 Email:</strong> contacto@ejerciciofinal.com</p>
+                <p style="color: #ffffff !important;"><strong>📞 Teléfono:</strong> +34 123 456 789</p>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

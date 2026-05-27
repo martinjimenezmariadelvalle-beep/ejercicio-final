@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:with="currentPage='admin'" lang="es">
+<head th:replace="~{fragments/layout :: head('Usuarios')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <h1 class="mb-3">👥 Usuarios del Sistema</h1>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Activo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}">1</td>
+                    <td th:text="${u.username}">admin</td>
+                    <td th:text="${u.email}">admin@test.com</td>
+                    <td><span class="badge" th:classappend="${u.rol.name() == 'ADMIN' ? 'bg-danger' : 'bg-primary'}" th:text="${u.rol}">ADMIN</span></td>
+                    <td th:text="${u.enabled ? '✔ Sí' : '✘ No'}">Sí</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a class="btn btn-secondary" th:href="@{/admin}">← Volver al panel</a>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

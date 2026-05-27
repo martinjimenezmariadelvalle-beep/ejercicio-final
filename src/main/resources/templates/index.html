@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:with="currentPage='home'" th:lang="es">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <div class="p-5 mb-4 rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Bienvenido a Ejercicio Final</h1>
+                <p class="col-md-8 fs-4">
+                    Aplicación Spring Boot con arquitectura en capas: Controller → Service → Repository.
+                    Utiliza Thymeleaf con fragmentos reutilizables y Bootstrap servido localmente.
+                </p>
+                <a class="btn btn-primary btn-lg" th:href="@{/productos}" role="button">▶ Ver Productos</a>
+            </div>
+        </div>
+
+        <div class="gaming-separator"></div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-4 float-animation">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="gaming-dot cyan"></span>Controller</h5>
+                        <p class="card-text">Capa de presentación que maneja las peticiones HTTP y dirige las respuestas a las vistas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4" style="animation-delay: 0.15s;">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="gaming-dot magenta"></span>Service</h5>
+                        <p class="card-text">Capa de negocio donde se implementa la lógica de la aplicación.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4" style="animation-delay: 0.3s;">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="gaming-dot green"></span>Repository</h5>
+                        <p class="card-text">Capa de acceso a datos que interactúa con la base de datos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

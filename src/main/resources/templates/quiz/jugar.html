@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Quiz - Pregunta')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <div class="progress flex-grow-1" style="height:10px;">
+                            <div class="progress-bar quiz-progress-bar" th:style="'width:' + ${progreso} + '%'" role="progressbar"></div>
+                        </div>
+                        <span class="ms-2 fw-bold" th:text="${indice + 1} + ' / ' + ${total}">1/10</span>
+                        <div class="timer ms-3" id="timer">
+                            <span>15</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-pregunta mb-4" th:text="${pregunta.enunciado}">¿Pregunta?</div>
+
+                    <div class="quiz-opciones" id="opciones">
+                        <button th:each="opcion : ${opciones}"
+                                class="btn btn-outline-primary quiz-opcion"
+                                th:data-respuesta="${opcion}"
+                                th:text="${opcion}"
+                                onclick="responder(this)"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="feedbackOverlay" class="feedback-overlay-container d-none"></div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/quiz.js}"></script>
+    <link th:href="@{/css/quiz.css}" rel="stylesheet">
+</body>
+</html>
